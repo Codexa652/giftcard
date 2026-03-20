@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Mother's Day</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600;800&family=Pacifico&display=swap" rel="stylesheet">
+  
+  <style>
+    /* =========================================
+       GLOBAL STYLES & PAGE TRANSITIONS
+       ========================================= */
+    :root {
+      --grad1: linear-gradient(135deg, #ff9bd2, #8a7dff);
+      --grad2: linear-gradient(135deg, #ffd1e6, #c4b5ff);
+      --card: rgba(255, 255, 255, 0.92);
+      --text: #333;
+      --shadow: 0 20px 50px rgba(0,0,0,0.12);
+      --radius: 28px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; font-family: 'Poppins', sans-serif; overflow: hidden; color: var(--text); }
+
+    .page {
+      position: absolute; inset: 0;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.8s ease-in-out;
+      overflow-y: auto; overflow-x: hidden;
+    }
+    .page.active { opacity: 1; pointer-events: auto; z-index: 10; }
+
+    /* =========================================
+       1. INTRO PAGE STYLES
+       ========================================= */
+    #page-intro {
+      background: radial-gradient(circle at 30% 10%, #ffe6f2 0%, #ffe6f2 25%, #ffeaf7 26%, #e9e5ff 50%, #e3f3ff 75%, #f8faff 100%);
+      transition: background 1s ease-in-out;
+    }
+    #page-intro.is-final { background: linear-gradient(135deg, #6b59ff, #c5548f); }
+    #page-intro .app { position: relative; height: 100%; width: 100%; }
+    #page-intro .halo {
+      position: absolute; inset: auto 0 0 0; height: 40%; filter: blur(40px);
+      pointer-events: none; opacity: 0.6;
+      background: radial-gradient(1200px 600px at 85% 10%, rgba(173,134,255,0.5), transparent 60%), 
+                  radial-gradient(1200px 600px at 15% 20%, rgba(255,170,210,0.5), transparent 60%);
+      transition: opacity 1s ease;
+    }
+    #page-intro.is-final .halo { opacity: 0; }
+    #page-intro .screen {
+      position: absolute; inset: 0; padding: 22px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px;
+      opacity: 0; transform: translateY(20px) scale(0.98); pointer-events: none;
+      transition: opacity 0.6s ease, transform 0.6s ease; z-index: 10;
+    }
+    #page-intro .screen.active { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+    #page-intro .title { font-weight: 800; font-size: clamp(28px, 6vw, 42px); text-align: center; line-height: 1.2; color: #5a2e8a; }
+    #page-intro .subtitle { font-weight: 400; font-size: clamp(16px, 3.5vw, 20px); color: #6b4ca8; text-align: center; margin-top: -10px; }
+    #page-intro.is-final .title, #page-intro.is-final .subtitle { color: white; }
+    #page-intro .circle {
+      width: 160px; height: 160px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--grad2); box-shadow: 0 10px 30px rgba(138,125,255,0.35), inset 0 -8px 18px rgba(255,255,255,0.7);
+      animation: softGlow 3.5s ease-in-out infinite;
+    }
+    @keyframes softGlow { 0%, 100% { filter: drop-shadow(0 6px 22px rgba(138,125,255,0.35)); } 50% { filter: drop-shadow(0 12px 32px rgba(255,155,210,0.6)); } }
+    #page-intro .sticker { font-size: 64px; animation: wave 2.5s infinite; transform-origin: bottom center; }
+    @keyframes wave { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-15deg); } 75% { transform: rotate(15deg); } }
+    #page-intro .card {
+      width: min(900px, 92vw); max-height: 65dvh; overflow: auto; padding: 40px 30px;
+      background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); backdrop-filter: blur(10px); position: relative;
+    }
+    #page-intro .card p { font-family: 'Pacifico', cursive; font-size: clamp(20px, 4.5vw, 26px); line-height: 1.8; margin: 0 0 20px 0; color: #4a3f63; text-align: center; }
+    .btn {
+      border: none; outline: none; cursor: pointer; padding: 16px 32px; border-radius: 40px;
+      font-family: 'Poppins', sans-serif; font-weight: 600; font-size: clamp(16px, 3.8vw, 18px); color: #fff;
+      background: var(--grad1); box-shadow: 0 10px 20px rgba(137,125,255,0.4); transition: all 0.3s ease;
+    }
+    .btn:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 15px 25px rgba(137,125,255,0.6); }
+    .btn:active { transform: translateY(0) scale(0.98); }
+    #reveal-message { background: white; color: #c5548f; animation: pulse 2s infinite; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(255, 255, 255, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); } }
+    #page-intro .final { text-align: center; color: #fff; padding: 0 22px; }
+    #page-intro .final h1 { font-size: clamp(36px, 8vw, 54px); line-height: 1.2; margin: 0 0 16px 0; text-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+    #page-intro .final p { font-size: clamp(16px, 4vw, 22px); opacity: 0.95; margin-bottom: 30px; }
+    .bg-heart { position: absolute; font-size: 20px; color: rgba(255, 155, 210, 0.4); animation: floatUp linear forwards; pointer-events: none; z-index: 1; }
+    @keyframes floatUp { 0% { transform: translateY(100vh) scale(0.5) rotate(0deg); opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translateY(-10vh) scale(1.2) rotate(360deg); opacity: 0; } }
+    .corner-heart { position: absolute; top: 20px; right: 25px; width: 20px; height: 20px; background: var(--grad1); transform: rotate(45deg); border-radius: 4px; box-shadow: 0 6px 14px rgba(0,0,0,0.15); }
+    .corner-heart::before, .corner-heart::after { content: ""; position: absolute; width: 20px; height: 20px; background: var(--grad1); border-radius: 50%; }
+    .corner-heart::before { left: -10px; } .corner-heart::after { top: -10px; }
+    .credit { position: fixed; right: 15px; bottom: 12px; font-size: 12px; color: rgba(0,0,0,0.3); z-index: 100; }
+    #page-intro.is-final .credit { color: rgba(255,255,255,0.6); }
+    #page-intro .card::-webkit-scrollbar { width: 6px; }
+    #page-intro .card::-webkit-scrollbar-thumb { background: #e5dbff; border-radius: 99px; }
+    @media (max-height: 680px) { #page-intro .circle { width: 130px; height: 130px; } #page-intro .card { max-height: 56dvh; padding: 25px 20px; } }
+
+    /* =========================================
+       2. GALLERY PAGE STYLES
+       ========================================= */
+    #page-gallery { background: radial-gradient(circle at center, #fff0f5 0%, #ffb6c1 100%); display: flex; justify-content: center; align-items: center; }
+    .greeting { position: absolute; top: 5%; left: 50%; transform: translateX(-50%); font-family: 'Dancing Script', cursive; font-size: 48px; color: #d81b60; text-shadow: 2px 2px 4px rgba(216, 27, 96, 0.2); text-align: center; z-index: 1000; white-space: nowrap; pointer-events: none; }
+    .container { position: relative; width: 100%; height: 100%; perspective: 1000px; }
+    .carousel { width: 100%; height: 100%; display: flex; position: absolute; transform-style: preserve-3d; cursor: grab; }
+    .carousel:active { cursor: grabbing; }
+    .carousel img { position: absolute; left: calc(50% - 100px); top: calc(50% - 125px); width: 200px; height: 250px; object-fit: cover; border-radius: 12px; border: 3px solid #fff; box-shadow: 0 15px 35px rgba(0,0,0,0.2); -webkit-box-reflect: below 15px linear-gradient(transparent, transparent, rgba(0,0,0,0.2)); user-select: none; -webkit-user-drag: none; }
+    .btn-next-gallery { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); z-index: 100; }
+
+    /* =========================================
+       3. FLASHCARDS PAGE STYLES
+       ========================================= */
+    #page-flashcards { background: radial-gradient(circle at top left, #fff0f5 0%, #ffe6ea 50%, #fbd3e9 100%); padding: 5vh 5vw; }
+    #page-flashcards .header { text-align: center; margin-bottom: 30px; padding-top: 20px; }
+    #page-flashcards .header h1 { font-family: 'Dancing Script', cursive; font-size: clamp(36px, 10vw, 60px); color: #d81b60; text-shadow: 2px 2px 4px rgba(216, 27, 96, 0.15); margin-bottom: 5px; line-height: 1.2; }
+    #page-flashcards .header p { font-size: clamp(14px, 4vw, 20px); color: #6b4ca8; font-weight: 300; }
+    .instruction { text-align: center; margin-bottom: 35px; font-size: clamp(12px, 3.5vw, 15px); color: #888; animation: gentleBounce 2s infinite; font-weight: 600; }
+    @keyframes gentleBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 20px; max-width: 1000px; margin: 0 auto; padding-bottom: 40px; }
+    .flashcard { background-color: transparent; width: 100%; aspect-ratio: 3 / 4; perspective: 1000px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .flashcard-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); transform-style: preserve-3d; box-shadow: 0 10px 20px rgba(0,0,0,0.12); border-radius: 12px; }
+    .flashcard.is-flipped .flashcard-inner { transform: rotateY(180deg); }
+    .flashcard-front, .flashcard-back { position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; border-radius: 12px; overflow: hidden; border: 5px solid white; }
+    .flashcard-front { background: linear-gradient(135deg, #ffffff, #fff0f5); color: #d81b60; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 15px; }
+    .card-title { font-family: 'Dancing Script', cursive; font-size: clamp(22px, 6vw, 28px); margin-bottom: 8px; font-weight: 700; line-height: 1.1; }
+    .card-text { font-size: clamp(12px, 3.5vw, 14px); line-height: 1.4; color: #555; }
+    .flashcard-back { background-color: #fff; transform: rotateY(180deg); }
+    .flashcard-back img { width: 100%; height: 100%; object-fit: cover; }
+    @media (max-width: 400px) { .card-grid { grid-template-columns: 1fr; gap: 25px; } .flashcard { aspect-ratio: 4 / 5; } }
+  </style>
+</head>
+<body>
+
+  <!-- ONE AUDIO TAG TO RULE THEM ALL -->
+  <audio id="bgMusic" loop>
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- =========================================
+       PAGE 1: INTRO (was adi2828.html)
+       ========================================= -->
+  <div id="page-intro" class="page active">
+    <div class="app" id="app">
+      <div class="halo" aria-hidden="true"></div>
+
+      <section class="screen active" id="s1" aria-label="intro">
+        <div class="circle">
+          <div class="sticker" aria-hidden="true">👋🏻</div>
+        </div>
+        <div class="title">I want to say<br/>something</div>
+        <div class="subtitle">straight from my heart 💖</div>
+        <button class="btn" data-next="#s2">Let me tell you ❤</button>
+      </section>
+
+      <section class="screen" id="s2" aria-label="note-1">
+        <div class="card">
+          <div class="corner-heart" aria-hidden="true"></div>
+          <p>You are a beautiful dream that I never want to wake up from. You've brought so much joy, laughter, and love into my life that I can't imagine a world without you in it.</p>
+          <p>Your smile lights up my darkest days, your laugh is my favorite melody, and your love is my greatest treasure. Thank you for being you – for being patient with me, for supporting my dreams, and for always being my safe place.</p>
+        </div>
+        <button class="btn" data-next="#s3">Next ❤</button>
+      </section>
+
+      <section class="screen" id="s3" aria-label="final">
+        <div class="final">
+          <h1>Thank you for being<br/>my favorite person!</h1>
+          <p>Want to feel the magic once more?</p>
+          <button class="btn" id="reveal-message">Reveal Special Message ✨</button>
+        </div>
+      </section>
+
+      <div class="credit">Made with ❤</div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       PAGE 2: 3D GALLERY (was 3dimgallary.html)
+       ========================================= -->
+  <div id="page-gallery" class="page">
+    <div class="greeting">
+      ❤️ Happy Mother’s Day Mumma ❤️
+    </div>
+    <div class="container">
+      <div class="carousel" id="carousel">
+        <img src="aditya.jpg" alt="Aditya">
+        <img src="https://picsum.photos/id/1016/200/250" alt="Memory">
+        <img src="https://picsum.photos/id/1018/200/250" alt="Memory">
+        <img src="https://picsum.photos/id/1020/200/250" alt="Memory">
+        <img src="https://picsum.photos/id/1024/200/250" alt="Memory">
+        <img src="https://picsum.photos/id/1025/200/250" alt="Memory">
+        <img src="https://picsum.photos/id/1031/200/250" alt="Memory">
+        <img src="https://picsum.photos/id/1033/200/250" alt="Memory">
+      </div>
+    </div>
+    <button onclick="navigateTo('page-flashcards')" class="btn btn-next-gallery">Next ❤️</button>
+  </div>
+
+  <!-- =========================================
+       PAGE 3: FLASHCARDS (was flashcard.html)
+       ========================================= -->
+  <div id="page-flashcards" class="page">
+    <div class="header">
+      <h1>Little Notes</h1>
+      <p>Words from my heart to yours</p>
+    </div>
+    <div class="instruction">
+      👆 Read the note, then tap to reveal the memory!
+    </div>
+
+    <div class="card-grid">
+      <div class="flashcard">
+        <div class="flashcard-inner"><div class="flashcard-front"><div class="card-title">My World</div><div class="card-text">You are the center of my universe and my biggest supporter.</div></div><div class="flashcard-back"><img src="aditya.jpg" alt="Memory"></div></div>
+      </div>
+      <div class="flashcard">
+        <div class="flashcard-inner"><div class="flashcard-front"><div class="card-title">Best Teacher</div><div class="card-text">Thank you for teaching me how to be kind, strong, and brave.</div></div><div class="flashcard-back"><img src="https://picsum.photos/id/1016/300/400" alt="Memory"></div></div>
+      </div>
+      <div class="flashcard">
+        <div class="flashcard-inner"><div class="flashcard-front"><div class="card-title">Pure Love</div><div class="card-text">No one could ever love me the way that you do.</div></div><div class="flashcard-back"><img src="https://picsum.photos/id/1018/300/400" alt="Memory"></div></div>
+      </div>
+      <div class="flashcard">
+        <div class="flashcard-inner"><div class="flashcard-front"><div class="card-title">My Chef</div><div class="card-text">Nothing in the world will ever beat the food you make with love.</div></div><div class="flashcard-back"><img src="https://picsum.photos/id/1020/300/400" alt="Memory"></div></div>
+      </div>
+      <div class="flashcard">
+        <div class="flashcard-inner"><div class="flashcard-front"><div class="card-title">Warm Hugs</div><div class="card-text">Your hugs have the magical power to fix any bad day I have.</div></div><div class="flashcard-back"><img src="https://picsum.photos/id/1024/300/400" alt="Memory"></div></div>
+      </div>
+      <div class="flashcard">
+        <div class="flashcard-inner"><div class="flashcard-front"><div class="card-title">Pure Love</div><div class="card-text">No one could ever love me the way that you do.</div></div><div class="flashcard-back"><img src="https://picsum.photos/id/1018/300/400" alt="Memory"></div></div>
+      </div>
+      <div class="flashcard">
+        <div class="flashcard-inner"><div class="flashcard-front"><div class="card-title">My Chef</div><div class="card-text">Nothing in the world will ever beat the food you make with love.</div></div><div class="flashcard-back"><img src="https://picsum.photos/id/1020/300/400" alt="Memory"></div></div>
+      </div>
+      <div class="flashcard">
+        <div class="flashcard-inner"><div class="flashcard-front"><div class="card-title">Warm Hugs</div><div class="card-text">Your hugs have the magical power to fix any bad day I have.</div></div><div class="flashcard-back"><img src="https://picsum.photos/id/1024/300/400" alt="Memory"></div></div>
+      </div>
+      <div class="flashcard">
+        <div class="flashcard-inner"><div class="flashcard-front"><div class="card-title">Warm Hugs</div><div class="card-text">Your hugs have the magical power to fix any bad day I have.</div></div><div class="flashcard-back"><img src="https://picsum.photos/id/1024/300/400" alt="Memory"></div></div>
+      </div>
+      <div class="flashcard">
+        <div class="flashcard-inner"><div class="flashcard-front"><div class="card-title">Forever</div><div class="card-text">I will love you today, tomorrow, and for the rest of my life.</div></div><div class="flashcard-back"><img src="https://picsum.photos/id/1025/300/400" alt="Memory"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================
+    // GLOBAL NAVIGATION & AUDIO LOGIC
+    // =========================================
+    const bgMusic = document.getElementById('bgMusic');
+    let musicStarted = false;
+
+    function playMusic() {
+      if (!musicStarted && bgMusic) {
+        bgMusic.play().catch(e => console.log("Audio play failed:", e));
+        musicStarted = true;
+      }
+    }
+
+    function navigateTo(pageId) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+      playMusic();
+    }
+
+    // =========================================
+    // 1. INTRO PAGE LOGIC
+    // =========================================
+    const screens = Array.from(document.querySelectorAll('#page-intro .screen'));
+    
+    function goToScreen(id) {
+      screens.forEach(s => s.classList.remove('active'));
+      const el = document.querySelector(id);
+      if (!el) return; 
+      
+      el.classList.add('active');
+      if (id === '#s3') {
+        document.getElementById('page-intro').classList.add('is-final');
+      } else {
+        document.getElementById('page-intro').classList.remove('is-final');
+      }
+    }
+
+    document.querySelectorAll('[data-next]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playMusic();
+        goToScreen(btn.dataset.next);
+      });
+    });
+
+    document.getElementById('reveal-message').addEventListener('click', function() {
+      navigateTo('page-gallery');
+    });
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('bg-heart');
+      heart.innerHTML = '❤';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (Math.random() * 15 + 10) + 'px';
+      const duration = Math.random() * 5 + 5;
+      heart.style.animationDuration = duration + 's';
+      
+      const introApp = document.getElementById('app');
+      if(introApp) introApp.appendChild(heart);
+      
+      setTimeout(() => heart.remove(), duration * 1000);
+    }
+    setInterval(createHeart, 800);
+
+    // =========================================
+    // 2. 3D GALLERY LOGIC
+    // =========================================
+    const carousel = document.getElementById("carousel");
+    const images = carousel.getElementsByTagName("img");
+    const total = images.length;
+    const angle = 360 / total;
+    const radius = 350; 
+
+    let currentRotationY = 0;
+    let targetRotationY = 0;
+    let isDragging = false;
+    let startX = 0;
+    let autoRotateSpeed = 0.15; 
+
+    function setupImages() {
+      for (let i = 0; i < total; i++) {
+        images[i].style.transform = `rotateY(${i * angle}deg) translateZ(${radius}px)`;
+      }
+    }
+
+    function animate() {
+      if (!isDragging) {
+        targetRotationY -= autoRotateSpeed;
+      }
+      currentRotationY += (targetRotationY - currentRotationY) * 0.1;
+      carousel.style.transform = `rotateY(${currentRotationY}deg)`;
+
+      for (let i = 0; i < total; i++) {
+        let imageAngle = (i * angle + currentRotationY) % 360;
+        if (imageAngle > 180) imageAngle -= 360;
+        if (imageAngle < -180) imageAngle += 360;
+        
+        let distanceFromFront = Math.abs(imageAngle);
+        let clearThreshold = 50; 
+        let blurAmount = 0;
+        let opacityAmount = 1;
+
+        if (distanceFromFront > clearThreshold) {
+          let blurRatio = (distanceFromFront - clearThreshold) / (180 - clearThreshold);
+          blurAmount = blurRatio * 8; 
+          opacityAmount = 1 - (blurRatio * 0.6); 
+        }
+        images[i].style.filter = `blur(${blurAmount}px)`;
+        images[i].style.opacity = opacityAmount;
+      }
+      requestAnimationFrame(animate);
+    }
+
+    setupImages();
+    animate();
+
+    function onPointerDown(e) {
+      isDragging = true;
+      startX = e.touches ? e.touches[0].clientX : e.clientX;
+      document.addEventListener(e.touches ? 'touchmove' : 'mousemove', onPointerMove);
+      document.addEventListener(e.touches ? 'touchend' : 'mouseup', onPointerUp);
+      playMusic();
+    }
+
+    function onPointerMove(e) {
+      if (!isDragging) return;
+      const x = e.touches ? e.touches[0].clientX : e.clientX;
+      targetRotationY += (x - startX) * 0.3; 
+      startX = x; 
+    }
+
+    function onPointerUp(e) {
+      isDragging = false;
+      document.removeEventListener(e.touches ? 'touchmove' : 'mousemove', onPointerMove);
+      document.removeEventListener(e.touches ? 'touchend' : 'mouseup', onPointerUp);
+    }
+
+    carousel.addEventListener('mousedown', onPointerDown);
+    carousel.addEventListener('touchstart', onPointerDown, { passive: true });
+
+    // =========================================
+    // 3. FLASHCARDS LOGIC
+    // =========================================
+    const cards = document.querySelectorAll('.flashcard');
+    cards.forEach(card => {
+      card.addEventListener('click', function() {
+        this.classList.toggle('is-flipped');
+        playMusic();
+      });
+    });
+  </script>
+</body>
+</html>
